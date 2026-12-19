@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 
 /** Invisible share target. Validates the link, hands it to the service, and returns to the previous app. */
 class ShareActivity : ComponentActivity() {
@@ -32,11 +31,14 @@ class ShareActivity : ComponentActivity() {
         // Asked once (system dialog only); playback proceeds either way.
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) else start()
+        ) {
+            Prefs.put(this, "notif_asked", true)       // the home screen then knows to point at system settings
+            askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else start()
     }
 
     private fun start() {
-        ContextCompat.startForegroundService(
+        val started = Compat.startPlayback(
             this,
             Intent(this, PlaybackService::class.java)
                 .setAction(PlaybackService.ACTION_PLAY)
@@ -44,6 +46,7 @@ class ShareActivity : ComponentActivity() {
                 // Default: the new link replaces what is playing. Only the opt-in setting adds to the queue.
                 .putExtra(PlaybackService.EXTRA_ENQUEUE, Prefs.shareMode(this) == "queue")
         )
+        if (!started) Toast.makeText(this, R.string.err_start_blocked, Toast.LENGTH_LONG).show()
         finish()
     }
 }

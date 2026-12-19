@@ -1,4 +1,4 @@
-# YT Audio 2.3.2
+# YT Audio 2.4.0
 
 One job: **YouTube → Share → YT Audio → audio plays in the background.** No player, no library.
 It lives in the Share sheet and as a media notification while playing. Opening the app shows a dark home screen with the sleep timer, speed, resume, updates and settings.
@@ -23,7 +23,7 @@ It lives in the Share sheet and as a media notification while playing. Opening t
 
 ## Install
 1. Download `YTAudio-vX.Y.Z.apk` from **Releases** and (optionally) check it against `SHA256SUMS.txt`.
-2. Open it on your phone and allow "install unknown apps". Android 8.0+ required.
+2. Open it on your phone and allow "install unknown apps". Android 8.0 or newer (tested on emulators from Android 8 to 16, see below).
 3. First share: allow notifications (Android 13+) so media controls can appear. Then it's fully hands-off.
 
 > **Upgrading from 2.0.4 or older:** the signing key changed in 2.1.0 (the old one had been published in the repository),
@@ -45,7 +45,7 @@ YT Audio checks this repository's **GitHub Releases** for a newer version. **It 
 - Updating restarts the app, which stops playback.
 
 ## Build
-Requires JDK 17 and the Android SDK 35.
+Requires JDK 17 and the Android SDK 35. Compatibility notes for every Android version: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ```bash
 ./gradlew testDebugUnitTest      # unit tests
@@ -75,6 +75,10 @@ keytool -genkeypair -v -keystore ytaudio-release.keystore -alias ytaudio \
   `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. Without them, CI still builds, but the APK is signed with a throwaway
   debug key and named `…-UNSIGNED-TEST.apk`; it is never attached to a release.
 * **Back up the keystore and its passwords.** Lose them and nobody can update the app without uninstalling.
+
+## Compatibility
+Works on Android 8.0 and newer. A weekly GitHub Action boots emulators from Android 8 to 16 and runs smoke tests; the full version-by-version
+table is in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). If playback misbehaves on your phone, open **Settings > Compatibility and background**.
 
 ## Contributing
 Issues and pull requests are welcome. Run `./gradlew testDebugUnitTest` before opening a PR.

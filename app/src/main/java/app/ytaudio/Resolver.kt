@@ -29,8 +29,11 @@ object Resolver {
         ready = true
     }
 
-    /** Blocking: call off the main thread. [saver] picks the lowest bitrate instead of the highest. */
-    fun resolve(url: String, saver: Boolean = false): Resolved {
+    /**
+     * Blocking: call off the main thread. [saver] picks the lowest bitrate instead of the highest;
+     * [compat] restricts the choice to AAC/M4A, which every Android version can decode.
+     */
+    fun resolve(url: String, saver: Boolean = false, compat: Boolean = false): Resolved {
         init()
         val info = StreamInfo.getInfo(ServiceList.YouTube, url)
         val playable = info.audioStreams
@@ -39,7 +42,10 @@ object Resolver {
         val audio = AudioPick.choose(
             playable, bitrate = { it.averageBitrate },
             original = { s -> s.audioTrackType?.name.let { it == null || it == "ORIGINAL" } },
-            saver = saver
+            saver = saver,
+            // YouTube puts the container in the stream address ("mime=audio%2Fmp4" for AAC/M4A, "...webm" for Opus).
+            universal = { s -> s.content.orEmpty().let { it.contains("mime=audio%2Fmp4", true) || it.contains("mime=audio/mp4", true) } },
+            universalOnly = compat
         )
 
         val builder = MediaItem.Builder()

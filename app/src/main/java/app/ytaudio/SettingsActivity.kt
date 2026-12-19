@@ -47,6 +47,20 @@ class SettingsActivity : Activity() {
             "60" to R.string.idle_60, "0" to R.string.idle_never
         ), Prefs.idleMinutes(this).toString()) { Prefs.put(this, "idle_min", it.toInt()) }
 
+        // Compatibility and background reliability (what differs between phones and Android versions)
+        Ui.card(this, column).apply {
+            addView(Ui.title(ctx, getString(R.string.set_compat)))
+            Ui.switch(ctx, this, getString(R.string.set_compat_audio), getString(R.string.set_compat_audio_hint), Prefs.compatAudio(ctx)) {
+                Prefs.put(ctx, "compat_audio", it)
+            }
+            addView(Ui.text(ctx, getString(R.string.set_background_hint), 13f, muted = true).apply {
+                setPadding(0, Ui.dp(ctx, 14), 0, 0)
+            })
+            addView(Ui.button(ctx, getString(R.string.open_battery), primary = false) { Compat.openBatterySettings(ctx) })
+            addView(Ui.button(ctx, getString(R.string.open_notifications), primary = false) { Compat.openNotificationSettings(ctx) })
+            addView(Ui.button(ctx, getString(R.string.open_appinfo), primary = false) { Compat.openAppInfo(ctx) })
+        }
+
         column.addView(Ui.button(this, getString(R.string.back), primary = false) { finish() })
         setContentView(Ui.page(this, column))
     }

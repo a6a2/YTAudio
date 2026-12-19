@@ -9,10 +9,6 @@
     <string name="err_extract">Couldn’t read this video from YouTube. The app may need an update.</string>
     <string name="err_ratelimit">YouTube is limiting requests or asking for verification. Try again in a few minutes.</string>
     <string name="err_bot">YouTube wants to confirm you’re not a bot. Try again later or on another network.</string>
-    <string name="act_play">Play</string>
-    <string name="act_pause">Pause</string>
-    <string name="act_prev">Previous</string>
-    <string name="act_next">Next</string>
     <string name="close">Close</string>
     <string name="repeat_off">Repeat off</string>
     <string name="repeat_all">Repeat all</string>
@@ -40,7 +36,7 @@
     <string name="back">Back</string>
     <string name="set_feel">Feel</string>
     <string name="set_haptics">Haptic feedback</string>
-    <string name="set_haptics_hint">Light vibrations when playback starts and when you tap controls.</string>
+    <string name="set_haptics_hint">Light vibrations when playback starts and when you tap controls. Follows your phone’s touch-vibration setting.</string>
     <string name="set_playback">Playback</string>
     <string name="set_autoplay">Autoplay</string>
     <string name="set_autoplay_hint">After a single video ends, play a recommended one.</string>
@@ -88,4 +84,13 @@
     <string name="update_popup_text">Version %1$s is ready. You have %2$s.</string>
     <string name="update_later">Later</string>
     <string name="update_hint">Checks GitHub once a day. Only github.com is contacted. Nothing is installed without your tap.</string>
+    <string name="set_compat">Compatibility and background</string>
+    <string name="set_compat_audio">Maximum compatibility audio</string>
+    <string name="set_compat_audio_hint">Plays AAC/M4A audio, which every phone can decode. It switches on by itself if your phone can’t play the default format.</string>
+    <string name="set_background_hint">If playback stops after a while, allow YT Audio to run in the background: set its battery usage to “Unrestricted” or “Don’t optimize”. Some phones also have their own auto-start or sleeping-apps list.</string>
+    <string name="open_battery">Battery optimization settings</string>
+    <string name="open_notifications">Notification settings</string>
+    <string name="open_appinfo">App info</string>
+    <string name="notif_off_text">Notifications are off, so the media controls and update alerts can’t appear.</string>
+    <string name="err_start_blocked">Android didn’t allow playback to start from here. Open YT Audio and try again.</string>
 </resources>

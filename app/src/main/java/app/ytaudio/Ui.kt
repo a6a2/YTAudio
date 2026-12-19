@@ -25,10 +25,13 @@ object Ui {
     private fun color(ctx: Context, id: Int) = ctx.getColor(id)
 
     /** IBM Plex Sans Arabic at [weight] (400 regular, 500 medium, 700 bold). */
-    fun font(ctx: Context, weight: Int): Typeface {
+    fun font(ctx: Context, weight: Int): Typeface = try {
         val family = ctx.resources.getFont(R.font.ibm_plex_sans_arabic)
-        return if (Build.VERSION.SDK_INT >= 28) Typeface.create(family, weight, false)
+        if (Build.VERSION.SDK_INT >= 28) Typeface.create(family, weight, false)
         else Typeface.create(family, if (weight >= 600) Typeface.BOLD else Typeface.NORMAL)
+    } catch (e: Exception) {
+        // A missing or unreadable font must never take a screen down: use the system font instead.
+        if (weight >= 600) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
     }
 
     private fun shape(fill: Int, radiusPx: Float, strokeColor: Int? = null, strokePx: Int = 0) =

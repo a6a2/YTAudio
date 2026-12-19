@@ -9,10 +9,6 @@
     <string name="err_extract">تعذّر قراءة الفيديو من يوتيوب. قد يحتاج التطبيق إلى تحديث.</string>
     <string name="err_ratelimit">يوتيوب يقيّد الطلبات أو يطلب التحقق. حاول مجدداً بعد بضع دقائق.</string>
     <string name="err_bot">يطلب يوتيوب التأكد من أنك لست روبوتاً. حاول لاحقاً أو من شبكة أخرى.</string>
-    <string name="act_play">تشغيل</string>
-    <string name="act_pause">إيقاف مؤقت</string>
-    <string name="act_prev">السابق</string>
-    <string name="act_next">التالي</string>
     <string name="close">إغلاق</string>
     <string name="repeat_off">التكرار متوقف</string>
     <string name="repeat_all">تكرار الكل</string>
@@ -40,7 +36,7 @@
     <string name="back">رجوع</string>
     <string name="set_feel">الإحساس</string>
     <string name="set_haptics">الاهتزاز اللمسي</string>
-    <string name="set_haptics_hint">اهتزازات خفيفة عند بدء التشغيل وعند لمس الأزرار.</string>
+    <string name="set_haptics_hint">اهتزازات خفيفة عند بدء التشغيل وعند لمس الأزرار. تتبع إعداد الاهتزاز باللمس في هاتفك.</string>
     <string name="set_playback">التشغيل</string>
     <string name="set_autoplay">التشغيل التلقائي</string>
     <string name="set_autoplay_hint">بعد انتهاء فيديو واحد، يُشغَّل فيديو مقترح.</string>
@@ -88,4 +84,13 @@
     <string name="update_popup_text">الإصدار %1$s جاهز. لديك الإصدار %2$s.</string>
     <string name="update_later">لاحقاً</string>
     <string name="update_hint">يتم البحث في GitHub مرة يومياً. يتم الاتصال بـ github.com فقط. لا يُثبَّت شيء بدون ضغطتك.</string>
+    <string name="set_compat">التوافق والخلفية</string>
+    <string name="set_compat_audio">صوت بأقصى توافق</string>
+    <string name="set_compat_audio_hint">يشغّل صوت AAC/M4A الذي تستطيع كل الهواتف فك ترميزه. ويعمل تلقائياً إذا تعذّر على هاتفك تشغيل الصيغة الافتراضية.</string>
+    <string name="set_background_hint">إذا توقف التشغيل بعد فترة، اسمح لـ YT Audio بالعمل في الخلفية: اضبط استهلاك البطارية على «غير مقيّد» أو «عدم التحسين». بعض الهواتف لديها أيضاً قائمة خاصة بالتشغيل التلقائي أو التطبيقات النائمة.</string>
+    <string name="open_battery">إعدادات تحسين البطارية</string>
+    <string name="open_notifications">إعدادات الإشعارات</string>
+    <string name="open_appinfo">معلومات التطبيق</string>
+    <string name="notif_off_text">الإشعارات متوقفة، لذلك لا تظهر أزرار التحكم وتنبيهات التحديث.</string>
+    <string name="err_start_blocked">لم يسمح أندرويد ببدء التشغيل من هنا. افتح YT Audio وحاول مجدداً.</string>
 </resources>

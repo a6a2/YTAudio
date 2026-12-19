@@ -19,7 +19,8 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 11
-        versionName = "2.3.2"
+        versionName = "2.4.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // "owner/repo" whose GitHub Releases the in-app updater follows. GitHub Actions provides it automatically;
         // for a local build pass -Pytaudio.repo=owner/repo, or leave empty to switch the updater off.
         val updateRepo = providers.gradleProperty("ytaudio.repo").orNull ?: System.getenv("GITHUB_REPOSITORY") ?: ""
@@ -64,7 +65,6 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:1.8.0")
     implementation("androidx.media3:media3-session:1.8.0")
     implementation("androidx.media3:media3-datasource-okhttp:1.8.0")
-    implementation("androidx.media:media:1.7.0")   // MediaStyle for the controls card on Android 12 and older
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     // YouTube stream extraction. Bump to the latest tag when YouTube changes break playback.
@@ -72,4 +72,9 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")   // real org.json for JVM tests (Android's is a stub there)
+
+    // Emulator smoke tests (run by .github/workflows/compat.yml on Android 8 to 16)
+    androidTestImplementation("androidx.test:core:1.6.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }

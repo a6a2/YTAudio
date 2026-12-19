@@ -22,7 +22,6 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
-import androidx.core.content.ContextCompat
 import java.util.Locale
 
 /**
@@ -57,6 +56,9 @@ class MainActivity : Activity() {
     private var dialog: Dialog? = null
     private var dialogShown = false                   // the pop-up appears once per visit
 
+    private lateinit var notifWarning: TextView
+    private lateinit var notifButton: Button
+
     private lateinit var problemCard: LinearLayout
     private lateinit var problemText: TextView
 
@@ -68,9 +70,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         // Launcher shortcut "Resume": start playing the saved session straight away.
         if (intent?.action == PlaybackService.ACTION_RESUME && PlaybackService.instance == null && SessionStore.load(this) != null) {
-            ContextCompat.startForegroundService(
-                this, Intent(this, PlaybackService::class.java).setAction(PlaybackService.ACTION_RESUME)
-            )
+            resumePlayback()
             finish()
             return
         }
@@ -110,14 +110,43 @@ class MainActivity : Activity() {
         val card = Ui.card(this, column)
         card.addView(Ui.title(this, getString(R.string.howto_title)))
         card.addView(Ui.text(this, getString(R.string.help_body), 15f, muted = true))
-        if (Build.VERSION.SDK_INT >= 33 &&
+        notifWarning = Ui.text(this, getString(R.string.notif_off_text), 14f, 500).apply {
+            setTextColor(getColor(R.color.status_update))
+            setPadding(0, Ui.dp(this@MainActivity, 12), 0, 0)
+        }
+        card.addView(notifWarning)
+        notifButton = Ui.button(this, getString(R.string.help_allow_notifications)) { onNotificationsButton() }
+        card.addView(notifButton)
+        updateNotificationCard()
+    }
+
+    /** Shown whenever notifications are off: Android 13+ permission, or the per-app switch on Android 8 to 12. */
+    private fun updateNotificationCard() {
+        val off = !Compat.notificationsEnabled(this)
+        notifWarning.visibility = if (off) View.VISIBLE else View.GONE
+        notifButton.visibility = if (off) View.VISIBLE else View.GONE
+    }
+
+    private fun onNotificationsButton() {
+        // Android 13+ shows its dialog only once; after a refusal it never appears again, so go to system settings.
+        if (Build.VERSION.SDK_INT >= 33 && !Prefs.sp(this).getBoolean("notif_asked", false) &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
-            card.addView(Ui.button(this, getString(R.string.help_allow_notifications)) { b ->
-                requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
-                b.visibility = View.GONE
-            })
+            Prefs.put(this, "notif_asked", true)
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        } else {
+            Compat.openNotificationSettings(this)
         }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        updateNotificationCard()
+    }
+
+    private fun resumePlayback() {
+        val started = Compat.startPlayback(this, Intent(this, PlaybackService::class.java).setAction(PlaybackService.ACTION_RESUME))
+        if (!started) Toast.makeText(this, R.string.err_start_blocked, Toast.LENGTH_LONG).show()
     }
 
     private fun buildNowPlaying(column: LinearLayout) {
@@ -166,11 +195,7 @@ class MainActivity : Activity() {
         resumeCard.addView(Ui.title(this, getString(R.string.resume_title)))
         resumeText = Ui.text(this, "", 15f, muted = true)
         resumeCard.addView(resumeText)
-        resumeCard.addView(Ui.button(this, getString(R.string.resume_button)) {
-            ContextCompat.startForegroundService(
-                this, Intent(this, PlaybackService::class.java).setAction(PlaybackService.ACTION_RESUME)
-            )
-        })
+        resumeCard.addView(Ui.button(this, getString(R.string.resume_button)) { resumePlayback() })
     }
 
     private fun buildUpdates(column: LinearLayout) {
@@ -230,6 +255,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         serviceWasUp = null
+        updateNotificationCard()          // the user may just have come back from system settings
         refreshProblem()
         handler.post(ticker)
     }

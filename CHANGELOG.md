@@ -1,13 +1,19 @@
 # Changelog
 
-## 2.3.2
-### Fixes
-- **Android 12 and older: playback controls were missing.** These versions draw the notification's own buttons instead of
-  reading the media session (Android 13+ does that), and the controls card only had Repeat and Close. On Android 12 and older
-  the card now also has **Previous, Play/Pause and Next** (and shows on the lock screen). Android 13+ is unchanged.
+## 2.4.0 (compatibility release)
+### Fixes that matter on specific Android versions
+- **Starting playback can no longer crash.** On Android 12+ the system may refuse to start the foreground service; all three start points now go through one guarded helper and show a message instead of crashing.
+- **Notifications warning on every version.** It used to appear only on Android 13+. Now it appears whenever notifications are off (including Android 8-12, where the user can switch them off per app) and, after a refusal on Android 13+, opens the system settings page instead of doing nothing.
+- **Haptics behave the same everywhere.** Android 13+ already respected the phone's touch-vibration switch and older versions ignored it; now every version follows it.
+- **Decoder fallback.** If a phone cannot decode WebM/Opus, playback switches to AAC/M4A, resumes at the same position and remembers the choice. Also available as a manual switch.
+- A missing font can no longer break a screen (system font fallback).
 
-### Under the hood
-- Added the `androidx.media:media` dependency (MediaStyle for the card) and four small icons.
+### New
+- **Settings > Compatibility and background:** AAC/M4A switch plus shortcuts to the system battery, notification and app-info screens.
+- Android 13+: per-app language (English / Arabic) in system settings; predictive-back support.
+- `docs/COMPATIBILITY.md`: what changes in each Android version and how the app handles it.
+- **Emulator test matrix** (Android 8, 9, 11, 12, 13, 14, 15, 16) in `.github/workflows/compat.yml` with `CompatSmokeTest`.
+
 
 ## 2.3.1
 ### Permissions

@@ -8,6 +8,8 @@ object Prefs {
     const val FILE = "settings"
     fun sp(ctx: Context): SharedPreferences = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
+    /** Prefer AAC/M4A audio (plays everywhere). Switched on by the user, or automatically after a decoder error. */
+    fun compatAudio(ctx: Context) = sp(ctx).getBoolean("compat_audio", false)
     /** Light vibrations on taps and when playback starts. */
     fun haptics(ctx: Context) = sp(ctx).getBoolean("haptics", true)
     /** A single video continues with a recommended one. */
